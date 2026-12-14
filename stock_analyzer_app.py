@@ -333,6 +333,10 @@ def generate_alerts(trend_data: dict, drop_analysis: dict, support: dict, fundam
     if not alerts:
         alerts.append("No major selling alerts at this time.")
     return alerts
+
+
+def generate_recommendations(trend_data: dict, model: dict) -> dict:
+    """Produce shorting, holding, and entry/exit guidance."""
     trend = trend_data["trend"]
     rsi = trend_data["rsi"]
     atr = trend_data["atr"]
@@ -436,6 +440,7 @@ def generate_alerts(trend_data: dict, drop_analysis: dict, support: dict, fundam
         "entry_exit": entry_exit,
         "order_flow_notes": order_flow_note,
     }
+
 
 
 # ──────────────────────────────────────────────
